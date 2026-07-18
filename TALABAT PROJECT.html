@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talabat Food Delivery System — Complete Project</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  :root {
+    --orange: #FF5A00;
+    --orange-light: #FFF0E8;
+    --orange-dark: #CC4400;
+    --bg: #FAFAF8;
+    --card: #FFFFFF;
+    --text: #1A1A18;
+    --muted: #6B6B66;
+    --border: #E5E3DC;
+    --radius: 12px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* HEADER */
+  .header { background: var(--orange); color: #fff; padding: 40px 48px 32px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; right: -60px; top: -60px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.07); }
+  .header::after  { content: ''; position: absolute; right: 80px; bottom: -80px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+  .header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+  .header p  { opacity: 0.85; margin-top: 6px; font-size: 0.95rem; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.25); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.3px; }
+
+  /* NAV */
+  .nav { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { display: flex; overflow-x: auto; gap: 0; padding: 0 48px; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn { padding: 14px 18px; font-size: 0.82rem; font-weight: 600; color: var(--muted); border: none; background: none; cursor: pointer; border-bottom: 2.5px solid transparent; white-space: nowrap; transition: all .15s; }
+  .nav-btn:hover { color: var(--orange); }
+  .nav-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+  /* LAYOUT */
+  .main { max-width: 1100px; margin: 0 auto; padding: 40px 48px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .sec-hd { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .sec-num { width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sec-hd h2 { font-size: 1.4rem; font-weight: 700; }
+  .sec-hd p  { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+  /* CARDS */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .card + .card { margin-top: 16px; }
+  .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+
+  /* GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* REQUIREMENT ITEMS */
+  .req-list { list-style: none; }
+  .req-list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; display: flex; gap: 10px; align-items: flex-start; }
+  .req-list li:last-child { border-bottom: none; }
+  .req-list li::before { content: '✓'; color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .req-id { font-size: 0.72rem; color: #fff; background: var(--orange); border-radius: 4px; padding: 1px 6px; font-weight: 700; flex-shrink: 0; }
+
+  /* TAGS */
+  .tag { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+  .tag-fr { background: #E8F4FF; color: #1565C0; }
+  .tag-nf { background: #F0FFF4; color: #1B5E20; }
+  .tag-hi { background: #FFF3E0; color: #E65100; }
+  .tag-md { background: #F3E5F5; color: #6A1B9A; }
+  .tag-lo { background: #F5F5F5; color: #424242; }
+
+  /* SPRINT BOARD */
+  .sprint-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sprint-col { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .sprint-col h4 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 12px; }
+  .story-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.82rem; }
+  .story-card .pts { font-size: 0.7rem; background: var(--orange-light); color: var(--orange); border-radius: 4px; padding: 1px 6px; font-weight: 700; float: right; }
+  .story-card strong { display: block; margin-bottom: 4px; font-weight: 600; }
+  .story-card span { color: var(--muted); font-size: 0.78rem; }
+
+  /* SPRINT TAB */
+  .sprint-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .spr-btn { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--muted); transition: all .15s; }
+  .spr-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+  /* UI MOCKUP */
+  .mockup-frame { background: #1A1A18; border-radius: 16px; padding: 8px; display: inline-block; }
+  .mockup-screen { background: #fff; border-radius: 10px; width: 280px; min-height: 500px; overflow: hidden; font-size: 13px; }
+  .phone-status { background: #f8f8f8; padding: 6px 14px; font-size: 10px; color: #888; display: flex; justify-content: space-between; }
+  .app-header { background: var(--orange); color: #fff; padding: 12px 16px; }
+  .app-header h4 { font-size: 14px; font-weight: 700; }
+  .app-header p { font-size: 11px; opacity: 0.85; }
+  .search-bar { margin: 12px 16px; background: #f4f4f2; border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #888; display: flex; align-items: center; gap: 6px; }
+  .category-row { display: flex; gap: 10px; padding: 0 16px 12px; overflow-x: auto; }
+  .cat-item { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .cat-label { font-size: 10px; color: var(--muted); }
+  .rest-card-mini { margin: 0 16px 10px; background: #f9f9f7; border-radius: 10px; overflow: hidden; }
+  .rest-img { height: 80px; background: linear-gradient(135deg, #FFD89B, #FF8A65); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .rest-info { padding: 8px 10px; }
+  .rest-info strong { font-size: 12px; font-weight: 700; }
+  .rest-meta { font-size: 10px; color: #888; margin-top: 2px; }
+  .rest-badge { display: inline-block; background: #FFF3E0; color: #E65100; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: 600; }
+
+  /* DB TABLE */
+  .db-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .db-table th { background: var(--orange-light); color: var(--orange-dark); padding: 8px 12px; text-align: left; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; }
+  .db-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .db-table tr:last-child td { border-bottom: none; }
+  .pk { color: var(--orange); font-weight: 700; font-size: 0.75rem; }
+  .fk { color: #1565C0; font-weight: 700; font-size: 0.75rem; }
+  .type-pill { background: #F0F0EE; border-radius: 4px; padding: 1px 6px; font-family: monospace; font-size: 0.77rem; color: #444; }
+
+  /* DIAGRAM WRAPPER */
+  .diagram-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; overflow-x: auto; }
+  .mermaid { font-family: 'Segoe UI', system-ui, sans-serif !important; }
+
+  /* USE CASE TABLE */
+  .uc-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .uc-table th { background: #F5F5F2; padding: 10px 14px; text-align: left; font-weight: 700; border-bottom: 2px solid var(--border); font-size: 0.8rem; }
+  .uc-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .uc-table tr:hover td { background: var(--orange-light); }
+  .actor-tag { background: #E8F5E9; color: #2E7D32; border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; font-weight: 600; }
+
+  /* SEQUENCE STEP */
+  .seq-flow { display: flex; flex-direction: column; gap: 0; }
+  .seq-step { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--border); }
+  .seq-step:last-child { border-bottom: none; }
+  .seq-num { width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .seq-arrow { font-size: 0.8rem; color: var(--muted); }
+  .seq-from { font-weight: 700; font-size: 0.83rem; color: var(--orange); }
+  .seq-to   { font-weight: 700; font-size: 0.83rem; color: #1565C0; }
+  .seq-msg  { font-size: 0.83rem; }
+
+  /* NFR METER */
+  .nfr-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .nfr-label { font-size: 0.82rem; font-weight: 600; width: 180px; flex-shrink: 0; }
+  .nfr-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .nfr-fill { height: 100%; background: var(--orange); border-radius: 4px; }
+  .nfr-val { font-size: 0.78rem; color: var(--muted); width: 80px; text-align: right; flex-shrink: 0; }
+
+  /* METRIC CARDS */
+  .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; text-align: center; }
+  .metric-card .val { font-size: 1.6rem; font-weight: 700; color: var(--orange); }
+  .metric-card .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 32px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 48px; }
+
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+
+  /* Improve nav buttons */
+  .nav-btn { transition: color .2s, border-bottom-color .2s; }
+
+  /* Better card hover */
+  .card { transition: box-shadow .2s; }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+  /* Story card hover */
+  .story-card { transition: transform .15s, box-shadow .15s; }
+  .story-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+  /* Better table rows */
+  .db-table tbody tr:hover td { background: var(--orange-light); transition: background .15s; }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  @media (max-width: 768px) {
+    .main { padding: 24px 20px; }
+    .header { padding: 28px 20px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .sprint-board { grid-template-columns: 1fr 1fr; }
+    .nav-inner { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:20px; position:relative; z-index:1">
+    <div>
+      <h1>🍔 Talabat Food Delivery System</h1>
+      <p>Complete Software Engineering Project Documentation</p>
+      <div class="badge-row" style="margin-top:16px">
+        <span class="badge">Functional Requirements</span>
+        <span class="badge">Non-Functional Requirements</span>
+        <span class="badge">Use Case Diagram</span>
+        <span class="badge">ERD</span>
+        <span class="badge">Sequence Diagrams</span>
+        <span class="badge">Agile Scrum</span>
+        <span class="badge">Database Design</span>
+        <span class="badge">UI Design</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap">
+      <div style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); border-radius:12px; padding:14px 20px; text-align:center; min-width:80px">
+        <div style="font-size:1.5rem; font-weight:800">8</div>
+        <div style="font-size:0.72rem; opacity:0.85; margin-top:2px">Sections</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); border-radius:12px; padding:14px 20px; text-align:center; min-width:80px">
+        <div style="font-size:1.5rem; font-weight:800">6</div>
+        <div style="font-size:0.72rem; opacity:0.85; margin-top:2px">Sprints</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); border-radius:12px; padding:14px 20px; text-align:center; min-width:80px">
+        <div style="font-size:1.5rem; font-weight:800">12</div>
+        <div style="font-size:0.72rem; opacity:0.85; margin-top:2px">Weeks</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('fr',this)">① Functional Req.</button>
+    <button class="nav-btn" onclick="show('nfr',this)">② Non-Functional</button>
+    <button class="nav-btn" onclick="show('uc',this)">③ Use Cases</button>
+    <button class="nav-btn" onclick="show('erd',this)">④ ERD</button>
+    <button class="nav-btn" onclick="show('seq',this)">⑤ Sequence Diagrams</button>
+    <button class="nav-btn" onclick="show('scrum',this)">⑥ Agile Scrum</button>
+    <button class="nav-btn" onclick="show('db',this)">⑦ Database Design</button>
+    <button class="nav-btn" onclick="show('ui',this)">⑧ UI Design</button>
+    <button class="nav-btn" onclick="show('arch',this)">⑨ Architecture</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ========== 1. FUNCTIONAL REQUIREMENTS ========== -->
+<div id="fr" class="section active">
+  <div class="sec-hd">
+    <div class="sec-num">1</div>
+    <div><h2>Functional Requirements</h2><p>What the system must do — organized by actor</p></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="dot"></span>Customer Module</h3>
+      <ul class="req-list">
+        <li><span class="req-id">FR-C01</span>Register and log in using email, phone, or social auth</li>
+        <li><span class="req-id">FR-C02</span>Browse restaurants by location, cuisine, or rating</li>
+        <li><span class="req-id">FR-C03</span>Search for specific dishes or restaurants</li>
+        <li><span class="req-id">FR-C04</span>View restaurant menus with item details and photos</li>
+        <li><span class="req-id">FR-C05</span>Add items to cart and customize orders (extras, notes)</li>
+        <li><span class="req-id">FR-C06</span>Apply promo codes and loyalty points at checkout</li>
+        <li><span class="req-id">FR-C07</span>Select delivery address from saved addresses or map</li>
+        <li><span class="req-id">FR-C08</span>Pay via card, wallet, cash on delivery, or Apple/Google Pay</li>
+        <li><span class="req-id">FR-C09</span>Track order status and driver location in real-time</li>
+        <li><span class="req-id">FR-C10</span>Rate and review restaurants and delivery drivers</li>
+        <li><span class="req-id">FR-C11</span>View full order history and reorder previous orders</li>
+        <li><span class="req-id">FR-C12</span>Receive push and SMS notifications for order updates</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Restaurant Partner Module</h3>
+      <ul class="req-list">
+        <li><span class="req-id">FR-R01</span>Register restaurant with documents and menu setup</li>
+        <li><span class="req-id">FR-R02</span>Manage menu items — add, update, delete, mark unavailable</li>
+        <li><span class="req-id">FR-R03</span>Receive new orders with sound/visual alerts</li>
+        <li><span class="req-id">FR-R04</span>Accept or reject incoming orders with reason</li>
+        <li><span class="req-id">FR-R05</span>Update order preparation status (preparing, ready)</li>
+        <li><span class="req-id">FR-R06</span>Manage operating hours and availability schedule</li>
+        <li><span class="req-id">FR-R07</span>View daily, weekly, monthly revenue analytics</li>
+        <li><span class="req-id">FR-R08</span>Create and manage promotions and discount campaigns</li>
+        <li><span class="req-id">FR-R09</span>Respond to customer reviews</li>
+        <li><span class="req-id">FR-R10</span>View payout history and request withdrawals</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Delivery Driver Module</h3>
+      <ul class="req-list">
+        <li><span class="req-id">FR-D01</span>Register with personal documents and vehicle info</li>
+        <li><span class="req-id">FR-D02</span>Toggle online/offline availability status</li>
+        <li><span class="req-id">FR-D03</span>Receive delivery assignment requests with details</li>
+        <li><span class="req-id">FR-D04</span>Accept or decline delivery assignments</li>
+        <li><span class="req-id">FR-D05</span>Navigate to restaurant and customer via in-app map</li>
+        <li><span class="req-id">FR-D06</span>Update delivery status (picked up, on the way, delivered)</li>
+        <li><span class="req-id">FR-D07</span>View earnings summary and transaction history</li>
+        <li><span class="req-id">FR-D08</span>Contact customer or support via in-app chat</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Admin Module</h3>
+      <ul class="req-list">
+        <li><span class="req-id">FR-A01</span>Approve or reject restaurant and driver applications</li>
+        <li><span class="req-id">FR-A02</span>Manage platform-wide promotions and banner ads</li>
+        <li><span class="req-id">FR-A03</span>Monitor all active orders on a live dashboard</li>
+        <li><span class="req-id">FR-A04</span>Manage user accounts — suspend, verify, delete</li>
+        <li><span class="req-id">FR-A05</span>Configure delivery zones and pricing rules</li>
+        <li><span class="req-id">FR-A06</span>Handle customer complaints and dispute resolution</li>
+        <li><span class="req-id">FR-A07</span>View platform analytics — GMV, orders, retention</li>
+        <li><span class="req-id">FR-A08</span>Manage payout processing for restaurants and drivers</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot"></span>Core System Functions</h3>
+    <div class="grid-3">
+      <div>
+        <p style="font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--orange)">🔍 Discovery Engine</p>
+        <ul class="req-list">
+          <li>Geo-based restaurant filtering</li>
+          <li>Cuisine and dietary filters</li>
+          <li>Estimated delivery time display</li>
+          <li>Personalized recommendations</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--orange)">💳 Payment Engine</p>
+        <ul class="req-list">
+          <li>Secure payment tokenization</li>
+          <li>Split payment support</li>
+          <li>Refund and dispute handling</li>
+          <li>Multi-currency support</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--orange)">📍 Logistics Engine</p>
+        <ul class="req-list">
+          <li>Optimal driver assignment</li>
+          <li>Real-time GPS tracking</li>
+          <li>ETA calculation engine</li>
+          <li>Route optimization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 2. NON-FUNCTIONAL REQUIREMENTS ========== -->
+<div id="nfr" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">2</div>
+    <div><h2>Non-Functional Requirements</h2><p>Quality attributes the system must satisfy</p></div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="metric-card"><div class="val">99.9%</div><div class="lbl">Uptime SLA</div></div>
+    <div class="metric-card"><div class="val">&lt;2s</div><div class="lbl">Page Load Time</div></div>
+    <div class="metric-card"><div class="val">50k+</div><div class="lbl">Concurrent Users</div></div>
+    <div class="metric-card"><div class="val">AES-256</div><div class="lbl">Data Encryption</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="dot"></span>Performance</h3>
+      <div class="nfr-row"><span class="nfr-label">API Response Time (P95)</span><div class="nfr-bar"><div class="nfr-fill" style="width:90%"></div></div><span class="nfr-val">&lt; 300ms</span></div>
+      <div class="nfr-row"><span class="nfr-label">Order Processing</span><div class="nfr-bar"><div class="nfr-fill" style="width:85%"></div></div><span class="nfr-val">&lt; 500ms</span></div>
+      <div class="nfr-row"><span class="nfr-label">App Launch Time</span><div class="nfr-bar"><div class="nfr-fill" style="width:80%"></div></div><span class="nfr-val">&lt; 2s</span></div>
+      <div class="nfr-row"><span class="nfr-label">Search Results</span><div class="nfr-bar"><div class="nfr-fill" style="width:95%"></div></div><span class="nfr-val">&lt; 150ms</span></div>
+      <div class="nfr-row"><span class="nfr-label">Real-time Tracking</span><div class="nfr-bar"><div class="nfr-fill" style="width:75%"></div></div><span class="nfr-val">≤ 5s delay</span></div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Scalability</h3>
+      <ul class="req-list">
+        <li><span class="req-id">NFR-S1</span>Horizontally scale microservices independently under load spikes (e.g., Ramadan)</li>
+        <li><span class="req-id">NFR-S2</span>Database sharding by geographic region for data locality</li>
+        <li><span class="req-id">NFR-S3</span>CDN caching for static assets and menu images</li>
+        <li><span class="req-id">NFR-S4</span>Message queue for order events to decouple services</li>
+        <li><span class="req-id">NFR-S5</span>Auto-scaling policies based on CPU and request throughput metrics</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Security</h3>
+      <ul class="req-list">
+        <li><span class="req-id">NFR-SEC1</span>OAuth 2.0 + JWT tokens for all API authentication</li>
+        <li><span class="req-id">NFR-SEC2</span>PCI-DSS compliance for all payment processing flows</li>
+        <li><span class="req-id">NFR-SEC3</span>AES-256 encryption at rest; TLS 1.3 in transit</li>
+        <li><span class="req-id">NFR-SEC4</span>Rate limiting and DDoS protection at API gateway</li>
+        <li><span class="req-id">NFR-SEC5</span>OWASP Top 10 vulnerability mitigation in all modules</li>
+        <li><span class="req-id">NFR-SEC6</span>Multi-factor authentication for admin accounts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Reliability &amp; Availability</h3>
+      <ul class="req-list">
+        <li><span class="req-id">NFR-R1</span>99.9% uptime SLA (≤ 8.7 hrs downtime/year)</li>
+        <li><span class="req-id">NFR-R2</span>Multi-region active-active deployment for failover</li>
+        <li><span class="req-id">NFR-R3</span>Automated database backup every 6 hours with 30-day retention</li>
+        <li><span class="req-id">NFR-R4</span>Circuit breaker pattern for inter-service communication</li>
+        <li><span class="req-id">NFR-R5</span>RTO ≤ 15 min, RPO ≤ 1 hour for disaster recovery</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Usability &amp; Accessibility</h3>
+      <ul class="req-list">
+        <li><span class="req-id">NFR-U1</span>WCAG 2.1 AA accessibility compliance</li>
+        <li><span class="req-id">NFR-U2</span>Multilingual support — Arabic (RTL), English, and 5+ languages</li>
+        <li><span class="req-id">NFR-U3</span>Order completion in ≤ 3 taps from home screen</li>
+        <li><span class="req-id">NFR-U4</span>Responsive design: iOS 14+, Android 9+, modern browsers</li>
+        <li><span class="req-id">NFR-U5</span>Offline mode showing recently viewed restaurants</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Maintainability &amp; Compliance</h3>
+      <ul class="req-list">
+        <li><span class="req-id">NFR-M1</span>Microservices architecture with clear service boundaries</li>
+        <li><span class="req-id">NFR-M2</span>Minimum 80% unit test coverage across all services</li>
+        <li><span class="req-id">NFR-M3</span>GDPR and local data residency laws compliance</li>
+        <li><span class="req-id">NFR-M4</span>Structured logging (JSON) with centralized log aggregation</li>
+        <li><span class="req-id">NFR-M5</span>Zero-downtime deployments via blue-green or canary releases</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 3. USE CASES ========== -->
+<div id="uc" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">3</div>
+    <div><h2>Use Case Diagram &amp; Descriptions</h2><p>Actors, goals, and interactions in the system</p></div>
+  </div>
+
+  <div class="diagram-box" style="margin-bottom:20px">
+    <div class="mermaid">
+graph LR
+  Customer(["👤 Customer"])
+  Driver(["🚗 Driver"])
+  Restaurant(["🍽️ Restaurant"])
+  Admin(["🛡️ Admin"])
+  Payment(["💳 Payment Gateway"])
+
+  Customer --> UC1([Browse & Search])
+  Customer --> UC2([Place Order])
+  Customer --> UC3([Track Order])
+  Customer --> UC4([Make Payment])
+  Customer --> UC5([Write Review])
+  Customer --> UC6([Manage Profile])
+
+  Restaurant --> UC7([Manage Menu])
+  Restaurant --> UC8([Accept/Reject Order])
+  Restaurant --> UC9([View Analytics])
+  Restaurant --> UC10([Manage Promotions])
+
+  Driver --> UC11([Receive Assignment])
+  Driver --> UC12([Navigate to Location])
+  Driver --> UC13([Update Delivery Status])
+  Driver --> UC14([View Earnings])
+
+  Admin --> UC15([Approve Partners])
+  Admin --> UC16([Monitor Orders])
+  Admin --> UC17([Manage Disputes])
+  Admin --> UC18([Configure Platform])
+
+  UC4 --> Payment
+  UC2 --> UC8
+  UC8 --> UC11
+  UC11 --> UC13
+
+  style Customer fill:#FFF0E8,stroke:#FF5A00
+  style Driver fill:#E8F5E9,stroke:#2E7D32
+  style Restaurant fill:#E3F2FD,stroke:#1565C0
+  style Admin fill:#F3E5F5,stroke:#6A1B9A
+  style Payment fill:#FFF9C4,stroke:#F9A825
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot"></span>Use Case Descriptions</h3>
+    <table class="uc-table">
+      <thead>
+        <tr><th>UC ID</th><th>Use Case</th><th>Primary Actor</th><th>Precondition</th><th>Main Flow</th><th>Postcondition</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>UC-02</strong></td>
+          <td>Place Order</td>
+          <td><span class="actor-tag">Customer</span></td>
+          <td>Logged in; items in cart; restaurant open</td>
+          <td>Select items → customize → choose address → select payment → confirm → order sent to restaurant</td>
+          <td>Order created with PENDING status; restaurant notified</td>
+        </tr>
+        <tr>
+          <td><strong>UC-03</strong></td>
+          <td>Track Order</td>
+          <td><span class="actor-tag">Customer</span></td>
+          <td>Order placed and accepted</td>
+          <td>Open order → view status timeline → see driver live location on map → receive updates</td>
+          <td>Customer aware of current status; notified on delivery</td>
+        </tr>
+        <tr>
+          <td><strong>UC-08</strong></td>
+          <td>Accept / Reject Order</td>
+          <td><span class="actor-tag">Restaurant</span></td>
+          <td>New order received; restaurant online</td>
+          <td>View order details → review items → accept (set prep time) or reject (select reason) → system notifies customer</td>
+          <td>Order status updated; driver assignment triggered or customer refunded</td>
+        </tr>
+        <tr>
+          <td><strong>UC-11</strong></td>
+          <td>Receive Delivery Assignment</td>
+          <td><span class="actor-tag">Driver</span></td>
+          <td>Driver online; order ready for pickup</td>
+          <td>Notification received → view order and restaurant location → accept or decline within 30s → navigate to restaurant</td>
+          <td>Driver assigned; customer sees driver location; ETA updated</td>
+        </tr>
+        <tr>
+          <td><strong>UC-04</strong></td>
+          <td>Make Payment</td>
+          <td><span class="actor-tag">Customer</span> + <span class="actor-tag">Gateway</span></td>
+          <td>Cart not empty; valid payment method</td>
+          <td>Select method → enter details → tokenize → authorize with gateway → confirm or handle failure</td>
+          <td>Transaction recorded; order proceeds or payment failure shown</td>
+        </tr>
+        <tr>
+          <td><strong>UC-17</strong></td>
+          <td>Manage Dispute</td>
+          <td><span class="actor-tag">Admin</span></td>
+          <td>Customer or restaurant raised complaint</td>
+          <td>Review complaint details → check order history → contact parties → issue refund or rejection → close ticket</td>
+          <td>Dispute resolved; customer or restaurant compensated as appropriate</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== 4. ERD ========== -->
+<div id="erd" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">4</div>
+    <div><h2>Entity Relationship Diagram</h2><p>Core entities, attributes, and relationships</p></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px; padding:14px 20px">
+    <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:center; font-size:0.8rem">
+      <strong style="color:var(--muted); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px">Legend:</strong>
+      <span style="display:flex;align-items:center;gap:6px"><span style="background:#FF5A00;color:#fff;border-radius:3px;padding:1px 7px;font-size:0.72rem;font-weight:700">PK</span> Primary Key</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="background:#1565C0;color:#fff;border-radius:3px;padding:1px 7px;font-size:0.72rem;font-weight:700">FK</span> Foreign Key</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:32px;height:2px;background:#FF5A00;border-radius:2px"></span> One-to-Many (||--o{)</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:32px;height:2px;border-bottom:2px dashed #1565C0"></span> One-to-One (||--||)</span>
+    </div>
+  </div>
+
+  <div class="diagram-box" style="overflow-x:auto; padding:0; background:#fafaf8">
+    <div style="min-width:1400px; padding:32px 24px">
+      <svg viewBox="0 0 1380 1080" xmlns="http://www.w3.org/2000/svg" style="width:100%; font-family:'Segoe UI',system-ui,sans-serif; display:block">
+        <defs>
+          <marker id="e-arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+            <path d="M2,2 L10,6 L2,10" fill="none" stroke="#888" stroke-width="1.5"/>
+          </marker>
+          <marker id="e-arr-o" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+            <path d="M2,2 L10,6 L2,10" fill="none" stroke="#FF5A00" stroke-width="1.5"/>
+          </marker>
+          <marker id="e-arr-b" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+            <path d="M2,2 L10,6 L2,10" fill="none" stroke="#1565C0" stroke-width="1.5"/>
+          </marker>
+          <filter id="es" x="-4%" y="-4%" width="108%" height="115%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.07"/>
+          </filter>
+        </defs>
+
+        <!-- ==================== RELATIONSHIP LINES ==================== -->
+
+        <!-- USER -> RESTAURANT (owns) -->
+        <path d="M 310,90 L 760,90" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#e-arr)"/>
+        <rect x="490" y="80" width="60" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="520" y="92" text-anchor="middle" font-size="10" fill="#666" font-weight="600">owns 1:N</text>
+
+        <!-- USER -> ORDER (places) -->
+        <path d="M 310,160 L 470,160 L 470,330" stroke="#FF5A00" stroke-width="1.5" fill="none" marker-end="url(#e-arr-o)"/>
+        <rect x="315" y="220" width="66" height="17" rx="8" fill="white" stroke="#FFD0B5" stroke-width="1"/>
+        <text x="348" y="232" text-anchor="middle" font-size="10" fill="#FF5A00" font-weight="600">places 1:N</text>
+
+        <!-- USER -> DRIVER (becomes) -->
+        <path d="M 155,260 L 155,530" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="6,3" marker-end="url(#e-arr)"/>
+        <rect x="116" y="385" width="68" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="150" y="397" text-anchor="middle" font-size="10" fill="#666" font-weight="600">becomes 0..1</text>
+
+        <!-- RESTAURANT -> CATEGORY -->
+        <path d="M 1070,160 L 1070,330" stroke="#FF5A00" stroke-width="1.5" fill="none" marker-end="url(#e-arr-o)"/>
+        <rect x="1026" y="238" width="44" height="17" rx="8" fill="white" stroke="#FFD0B5" stroke-width="1"/>
+        <text x="1048" y="250" text-anchor="middle" font-size="10" fill="#FF5A00" font-weight="600">has 1:N</text>
+
+        <!-- RESTAURANT -> ORDER (receives) -->
+        <path d="M 760,110 L 700,110 L 700,330" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#e-arr)"/>
+        <rect x="645" y="200" width="72" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="681" y="212" text-anchor="middle" font-size="10" fill="#666" font-weight="600">receives 1:N</text>
+
+        <!-- CATEGORY -> MENU_ITEM -->
+        <path d="M 1070,490 L 1070,530" stroke="#FF5A00" stroke-width="1.5" fill="none" marker-end="url(#e-arr-o)"/>
+        <rect x="1026" y="503" width="44" height="17" rx="8" fill="white" stroke="#FFD0B5" stroke-width="1"/>
+        <text x="1048" y="515" text-anchor="middle" font-size="10" fill="#FF5A00" font-weight="600">1:N</text>
+
+        <!-- RESTAURANT -> MENU_ITEM (direct dashed) -->
+        <path d="M 1150,260 L 1200,260 L 1200,610 L 1150,610" stroke="#aaa" stroke-width="1.3" fill="none" stroke-dasharray="5,3" marker-end="url(#e-arr)"/>
+        <rect x="1168" y="425" width="44" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="1190" y="437" text-anchor="middle" font-size="10" fill="#888" font-weight="600">1:N</text>
+
+        <!-- ORDER -> ORDER_ITEM -->
+        <path d="M 700,490 L 760,490" stroke="#FF5A00" stroke-width="1.5" fill="none" marker-end="url(#e-arr-o)"/>
+        <rect x="700" y="478" width="44" height="17" rx="8" fill="white" stroke="#FFD0B5" stroke-width="1"/>
+        <text x="722" y="490" text-anchor="middle" font-size="10" fill="#FF5A00" font-weight="600">1:N</text>
+
+        <!-- ORDER_ITEM -> MENU_ITEM -->
+        <path d="M 1020,610 L 1060,610" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#e-arr)"/>
+        <rect x="1020" y="598" width="40" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="1040" y="610" text-anchor="middle" font-size="10" fill="#888" font-weight="600">N:1</text>
+
+        <!-- ORDER -> PAYMENT (1:1) -->
+        <path d="M 660,490 L 660,790 L 760,790" stroke="#1565C0" stroke-width="1.5" fill="none" stroke-dasharray="6,3" marker-end="url(#e-arr-b)"/>
+        <rect x="617" y="630" width="40" height="17" rx="8" fill="white" stroke="#B3D1F0" stroke-width="1"/>
+        <text x="637" y="642" text-anchor="middle" font-size="10" fill="#1565C0" font-weight="600">1:1</text>
+
+        <!-- ORDER -> REVIEW -->
+        <path d="M 590,490 L 590,790" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#e-arr)"/>
+        <rect x="546" y="628" width="68" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="580" y="640" text-anchor="middle" font-size="10" fill="#666" font-weight="600">generates 1:N</text>
+
+        <!-- DRIVER -> ORDER -->
+        <path d="M 310,640 L 380,640 L 380,460 L 460,460" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#e-arr)"/>
+        <rect x="318" y="540" width="70" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="353" y="552" text-anchor="middle" font-size="10" fill="#666" font-weight="600">assigned 1:N</text>
+
+        <!-- ORDER -> PROMO_CODE -->
+        <path d="M 460,440 L 380,440 L 380,800 L 310,800" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#e-arr)"/>
+        <rect x="300" y="608" width="72" height="17" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+        <text x="336" y="620" text-anchor="middle" font-size="10" fill="#666" font-weight="600">uses N:0..1</text>
+
+        <!-- ==================== ENTITY BOXES ==================== -->
+        <!-- Layout:
+             Col A x=10   : USER(row1), DRIVER(row3), PROMO_CODE(row4)
+             Col B x=460  : ORDER(row2)
+             Col C x=760  : ORDER_ITEM(row3), REVIEW(row4), PAYMENT(row4)
+             Col D x=760  : RESTAURANT(row1), CATEGORY(row2), MENU_ITEM(row3)
+             Actually:
+             Col A x=10, Col B x=460, Col C x=760, Col D x=1060
+        -->
+
+        <!-- ═══ USER (x=10, y=10, w=300, h=250) ═══ -->
+        <g filter="url(#es)">
+          <rect x="10" y="10" width="300" height="250" rx="10" fill="white" stroke="#FF5A00" stroke-width="2"/>
+          <rect x="10" y="10" width="300" height="40" rx="10" fill="#FF5A00"/>
+          <rect x="10" y="35" width="300" height="15" fill="#FF5A00"/>
+          <text x="160" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="white">👤  USER</text>
+          <!-- fields -->
+          <rect x="10" y="50" width="300" height="22" fill="#FFF3EE"/>
+          <text x="22" y="65" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="48" y="65" font-size="11" fill="#222">id</text><text x="200" y="65" font-size="10" fill="#888">UUID</text>
+          <rect x="10" y="72" width="300" height="22" fill="white"/>
+          <text x="22" y="87" font-size="11" fill="#333">name</text><text x="200" y="87" font-size="10" fill="#888">VARCHAR(100)</text>
+          <rect x="10" y="94" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="109" font-size="11" fill="#333">email</text><text x="200" y="109" font-size="10" fill="#888">VARCHAR(255)</text>
+          <rect x="10" y="116" width="300" height="22" fill="white"/>
+          <text x="22" y="131" font-size="11" fill="#333">phone</text><text x="200" y="131" font-size="10" fill="#888">VARCHAR(20)</text>
+          <rect x="10" y="138" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="153" font-size="11" fill="#333">password_hash</text><text x="200" y="153" font-size="10" fill="#888">TEXT</text>
+          <rect x="10" y="160" width="300" height="22" fill="white"/>
+          <text x="22" y="175" font-size="11" fill="#333">role</text><text x="200" y="175" font-size="10" fill="#888">ENUM</text>
+          <rect x="10" y="182" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="197" font-size="11" fill="#333">is_verified</text><text x="200" y="197" font-size="10" fill="#888">BOOLEAN</text>
+          <rect x="10" y="204" width="300" height="22" fill="white"/>
+          <text x="22" y="219" font-size="11" fill="#333">created_at</text><text x="200" y="219" font-size="10" fill="#888">TIMESTAMPTZ</text>
+        </g>
+
+        <!-- ═══ RESTAURANT (x=760, y=10, w=300, h=250) ═══ -->
+        <g filter="url(#es)">
+          <rect x="760" y="10" width="300" height="250" rx="10" fill="white" stroke="#1565C0" stroke-width="2"/>
+          <rect x="760" y="10" width="300" height="40" rx="10" fill="#1565C0"/>
+          <rect x="760" y="35" width="300" height="15" fill="#1565C0"/>
+          <text x="910" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="white">🍽️  RESTAURANT</text>
+          <rect x="760" y="50" width="300" height="22" fill="#EBF2FB"/>
+          <text x="772" y="65" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="798" y="65" font-size="11" fill="#222">id</text><text x="950" y="65" font-size="10" fill="#888">UUID</text>
+          <rect x="760" y="72" width="300" height="22" fill="white"/>
+          <text x="772" y="87" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="798" y="87" font-size="11" fill="#333">owner_id</text><text x="950" y="87" font-size="10" fill="#888">UUID→users</text>
+          <rect x="760" y="94" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="109" font-size="11" fill="#333">name</text><text x="950" y="109" font-size="10" fill="#888">VARCHAR(200)</text>
+          <rect x="760" y="116" width="300" height="22" fill="white"/>
+          <text x="772" y="131" font-size="11" fill="#333">cuisine_types</text><text x="950" y="131" font-size="10" fill="#888">TEXT[]</text>
+          <rect x="760" y="138" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="153" font-size="11" fill="#333">location</text><text x="950" y="153" font-size="10" fill="#888">GEOGRAPHY</text>
+          <rect x="760" y="160" width="300" height="22" fill="white"/>
+          <text x="772" y="175" font-size="11" fill="#333">rating</text><text x="950" y="175" font-size="10" fill="#888">DECIMAL(3,2)</text>
+          <rect x="760" y="182" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="197" font-size="11" fill="#333">delivery_fee</text><text x="950" y="197" font-size="10" fill="#888">DECIMAL(6,2)</text>
+          <rect x="760" y="204" width="300" height="22" fill="white"/>
+          <text x="772" y="219" font-size="11" fill="#333">is_open · prep_time_min</text><text x="950" y="219" font-size="10" fill="#888">BOOL · INT</text>
+        </g>
+
+        <!-- ═══ ORDER (x=460, y=330, w=300, h=260) ═══ -->
+        <g filter="url(#es)">
+          <rect x="460" y="330" width="300" height="260" rx="10" fill="white" stroke="#FF5A00" stroke-width="2.5"/>
+          <rect x="460" y="330" width="300" height="40" rx="10" fill="#FF5A00"/>
+          <rect x="460" y="355" width="300" height="15" fill="#FF5A00"/>
+          <text x="610" y="356" text-anchor="middle" font-size="14" font-weight="700" fill="white">📦  ORDER</text>
+          <rect x="460" y="370" width="300" height="22" fill="#FFF3EE"/>
+          <text x="472" y="385" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="498" y="385" font-size="11" fill="#222">id</text><text x="650" y="385" font-size="10" fill="#888">UUID</text>
+          <rect x="460" y="392" width="300" height="22" fill="white"/>
+          <text x="472" y="407" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="498" y="407" font-size="11" fill="#333">customer_id</text><text x="650" y="407" font-size="10" fill="#888">UUID→users</text>
+          <rect x="460" y="414" width="300" height="22" fill="#FAFAFA"/>
+          <text x="472" y="429" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="498" y="429" font-size="11" fill="#333">restaurant_id</text><text x="650" y="429" font-size="10" fill="#888">UUID→rest.</text>
+          <rect x="460" y="436" width="300" height="22" fill="white"/>
+          <text x="472" y="451" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="498" y="451" font-size="11" fill="#333">driver_id</text><text x="650" y="451" font-size="10" fill="#888">UUID→drivers</text>
+          <rect x="460" y="458" width="300" height="22" fill="#FAFAFA"/>
+          <text x="472" y="473" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="498" y="473" font-size="11" fill="#333">promo_code_id</text><text x="650" y="473" font-size="10" fill="#888">UUID→promos</text>
+          <rect x="460" y="480" width="300" height="22" fill="white"/>
+          <text x="472" y="495" font-size="11" fill="#333">status</text><text x="650" y="495" font-size="10" fill="#888">ENUM</text>
+          <rect x="460" y="502" width="300" height="22" fill="#FAFAFA"/>
+          <text x="472" y="517" font-size="11" fill="#333">subtotal / delivery_fee</text><text x="650" y="517" font-size="10" fill="#888">DECIMAL</text>
+          <rect x="460" y="524" width="300" height="22" fill="white"/>
+          <text x="472" y="539" font-size="11" fill="#333">total_amount</text><text x="650" y="539" font-size="10" fill="#888">DECIMAL(10,2)</text>
+          <rect x="460" y="546" width="300" height="22" fill="#FAFAFA"/>
+          <text x="472" y="561" font-size="11" fill="#333">created_at</text><text x="650" y="561" font-size="10" fill="#888">TIMESTAMPTZ</text>
+        </g>
+
+        <!-- ═══ CATEGORY (x=760, y=330, w=300, h=160) ═══ -->
+        <g filter="url(#es)">
+          <rect x="760" y="330" width="300" height="160" rx="10" fill="white" stroke="#6A1B9A" stroke-width="2"/>
+          <rect x="760" y="330" width="300" height="40" rx="10" fill="#6A1B9A"/>
+          <rect x="760" y="355" width="300" height="15" fill="#6A1B9A"/>
+          <text x="910" y="356" text-anchor="middle" font-size="14" font-weight="700" fill="white">📂  CATEGORY</text>
+          <rect x="760" y="370" width="300" height="22" fill="#F5EEF8"/>
+          <text x="772" y="385" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="798" y="385" font-size="11" fill="#222">id</text><text x="950" y="385" font-size="10" fill="#888">UUID</text>
+          <rect x="760" y="392" width="300" height="22" fill="white"/>
+          <text x="772" y="407" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="798" y="407" font-size="11" fill="#333">restaurant_id</text><text x="950" y="407" font-size="10" fill="#888">UUID</text>
+          <rect x="760" y="414" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="429" font-size="11" fill="#333">name</text><text x="950" y="429" font-size="10" fill="#888">VARCHAR(100)</text>
+          <rect x="760" y="436" width="300" height="22" fill="white"/>
+          <text x="772" y="451" font-size="11" fill="#333">sort_order</text><text x="950" y="451" font-size="10" fill="#888">INT</text>
+        </g>
+
+        <!-- ═══ DRIVER (x=10, y=530, w=300, h=230) ═══ -->
+        <g filter="url(#es)">
+          <rect x="10" y="530" width="300" height="230" rx="10" fill="white" stroke="#2E7D32" stroke-width="2"/>
+          <rect x="10" y="530" width="300" height="40" rx="10" fill="#2E7D32"/>
+          <rect x="10" y="555" width="300" height="15" fill="#2E7D32"/>
+          <text x="160" y="556" text-anchor="middle" font-size="14" font-weight="700" fill="white">🚗  DRIVER</text>
+          <rect x="10" y="570" width="300" height="22" fill="#EBF5EC"/>
+          <text x="22" y="585" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="48" y="585" font-size="11" fill="#222">id</text><text x="200" y="585" font-size="10" fill="#888">UUID</text>
+          <rect x="10" y="592" width="300" height="22" fill="white"/>
+          <text x="22" y="607" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="48" y="607" font-size="11" fill="#333">user_id</text><text x="200" y="607" font-size="10" fill="#888">UUID→users</text>
+          <rect x="10" y="614" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="629" font-size="11" fill="#333">vehicle_type</text><text x="200" y="629" font-size="10" fill="#888">VARCHAR</text>
+          <rect x="10" y="636" width="300" height="22" fill="white"/>
+          <text x="22" y="651" font-size="11" fill="#333">license_plate</text><text x="200" y="651" font-size="10" fill="#888">VARCHAR</text>
+          <rect x="10" y="658" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="673" font-size="11" fill="#333">is_online</text><text x="200" y="673" font-size="10" fill="#888">BOOLEAN</text>
+          <rect x="10" y="680" width="300" height="22" fill="white"/>
+          <text x="22" y="695" font-size="11" fill="#333">rating</text><text x="200" y="695" font-size="10" fill="#888">DECIMAL(3,2)</text>
+          <rect x="10" y="702" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="717" font-size="11" fill="#333">current_location</text><text x="200" y="717" font-size="10" fill="#888">GEOGRAPHY</text>
+          <rect x="10" y="724" width="300" height="22" fill="white"/>
+          <text x="22" y="739" font-size="11" fill="#333">total_earnings</text><text x="200" y="739" font-size="10" fill="#888">DECIMAL</text>
+        </g>
+
+        <!-- ═══ ORDER_ITEM (x=760, y=530, w=300, h=210) ═══ -->
+        <g filter="url(#es)">
+          <rect x="760" y="530" width="300" height="210" rx="10" fill="white" stroke="#FF8A65" stroke-width="2"/>
+          <rect x="760" y="530" width="300" height="40" rx="10" fill="#FF8A65"/>
+          <rect x="760" y="555" width="300" height="15" fill="#FF8A65"/>
+          <text x="910" y="556" text-anchor="middle" font-size="14" font-weight="700" fill="white">📋  ORDER_ITEM</text>
+          <rect x="760" y="570" width="300" height="22" fill="#FFF3EE"/>
+          <text x="772" y="585" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="798" y="585" font-size="11" fill="#222">id</text><text x="950" y="585" font-size="10" fill="#888">UUID</text>
+          <rect x="760" y="592" width="300" height="22" fill="white"/>
+          <text x="772" y="607" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="798" y="607" font-size="11" fill="#333">order_id</text><text x="950" y="607" font-size="10" fill="#888">UUID→orders</text>
+          <rect x="760" y="614" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="629" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="798" y="629" font-size="11" fill="#333">menu_item_id</text><text x="950" y="629" font-size="10" fill="#888">UUID→items</text>
+          <rect x="760" y="636" width="300" height="22" fill="white"/>
+          <text x="772" y="651" font-size="11" fill="#333">quantity</text><text x="950" y="651" font-size="10" fill="#888">INT</text>
+          <rect x="760" y="658" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="673" font-size="11" fill="#333">unit_price</text><text x="950" y="673" font-size="10" fill="#888">DECIMAL</text>
+          <rect x="760" y="680" width="300" height="22" fill="white"/>
+          <text x="772" y="695" font-size="11" fill="#333">customization</text><text x="950" y="695" font-size="10" fill="#888">TEXT</text>
+        </g>
+
+        <!-- ═══ MENU_ITEM (x=1060, y=530, w=300, h=230) ═══ -->
+        <g filter="url(#es)">
+          <rect x="1060" y="530" width="300" height="230" rx="10" fill="white" stroke="#E65100" stroke-width="2"/>
+          <rect x="1060" y="530" width="300" height="40" rx="10" fill="#E65100"/>
+          <rect x="1060" y="555" width="300" height="15" fill="#E65100"/>
+          <text x="1210" y="556" text-anchor="middle" font-size="14" font-weight="700" fill="white">🍕  MENU_ITEM</text>
+          <rect x="1060" y="570" width="300" height="22" fill="#FFF3EE"/>
+          <text x="1072" y="585" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="1098" y="585" font-size="11" fill="#222">id</text><text x="1250" y="585" font-size="10" fill="#888">UUID</text>
+          <rect x="1060" y="592" width="300" height="22" fill="white"/>
+          <text x="1072" y="607" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="1098" y="607" font-size="11" fill="#333">restaurant_id</text><text x="1250" y="607" font-size="10" fill="#888">UUID</text>
+          <rect x="1060" y="614" width="300" height="22" fill="#FAFAFA"/>
+          <text x="1072" y="629" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="1098" y="629" font-size="11" fill="#333">category_id</text><text x="1250" y="629" font-size="10" fill="#888">UUID</text>
+          <rect x="1060" y="636" width="300" height="22" fill="white"/>
+          <text x="1072" y="651" font-size="11" fill="#333">name</text><text x="1250" y="651" font-size="10" fill="#888">VARCHAR(200)</text>
+          <rect x="1060" y="658" width="300" height="22" fill="#FAFAFA"/>
+          <text x="1072" y="673" font-size="11" fill="#333">description</text><text x="1250" y="673" font-size="10" fill="#888">TEXT</text>
+          <rect x="1060" y="680" width="300" height="22" fill="white"/>
+          <text x="1072" y="695" font-size="11" fill="#333">price</text><text x="1250" y="695" font-size="10" fill="#888">DECIMAL(8,2)</text>
+          <rect x="1060" y="702" width="300" height="22" fill="#FAFAFA"/>
+          <text x="1072" y="717" font-size="11" fill="#333">image_url</text><text x="1250" y="717" font-size="10" fill="#888">VARCHAR</text>
+          <rect x="1060" y="724" width="300" height="22" fill="white"/>
+          <text x="1072" y="739" font-size="11" fill="#333">is_available</text><text x="1250" y="739" font-size="10" fill="#888">BOOLEAN</text>
+        </g>
+
+        <!-- ═══ PROMO_CODE (x=10, y=790, w=300, h=220) ═══ -->
+        <g filter="url(#es)">
+          <rect x="10" y="790" width="300" height="220" rx="10" fill="white" stroke="#F9A825" stroke-width="2"/>
+          <rect x="10" y="790" width="300" height="40" rx="10" fill="#F9A825"/>
+          <rect x="10" y="815" width="300" height="15" fill="#F9A825"/>
+          <text x="160" y="816" text-anchor="middle" font-size="14" font-weight="700" fill="white">🏷️  PROMO_CODE</text>
+          <rect x="10" y="830" width="300" height="22" fill="#FFFDE7"/>
+          <text x="22" y="845" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="48" y="845" font-size="11" fill="#222">id</text><text x="200" y="845" font-size="10" fill="#888">UUID</text>
+          <rect x="10" y="852" width="300" height="22" fill="white"/>
+          <text x="22" y="867" font-size="11" fill="#333">code</text><text x="200" y="867" font-size="10" fill="#888">VARCHAR UNIQUE</text>
+          <rect x="10" y="874" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="889" font-size="11" fill="#333">discount_type</text><text x="200" y="889" font-size="10" fill="#888">ENUM</text>
+          <rect x="10" y="896" width="300" height="22" fill="white"/>
+          <text x="22" y="911" font-size="11" fill="#333">value</text><text x="200" y="911" font-size="10" fill="#888">DECIMAL</text>
+          <rect x="10" y="918" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="933" font-size="11" fill="#333">min_order</text><text x="200" y="933" font-size="10" fill="#888">DECIMAL</text>
+          <rect x="10" y="940" width="300" height="22" fill="white"/>
+          <text x="22" y="955" font-size="11" fill="#333">max_uses / current_uses</text><text x="200" y="955" font-size="10" fill="#888">INT</text>
+          <rect x="10" y="962" width="300" height="22" fill="#FAFAFA"/>
+          <text x="22" y="977" font-size="11" fill="#333">expires_at</text><text x="200" y="977" font-size="10" fill="#888">TIMESTAMPTZ</text>
+        </g>
+
+        <!-- ═══ REVIEW (x=460, y=790, w=300, h=220) ═══ -->
+        <g filter="url(#es)">
+          <rect x="460" y="790" width="300" height="220" rx="10" fill="white" stroke="#C62828" stroke-width="2"/>
+          <rect x="460" y="790" width="300" height="40" rx="10" fill="#C62828"/>
+          <rect x="460" y="815" width="300" height="15" fill="#C62828"/>
+          <text x="610" y="816" text-anchor="middle" font-size="14" font-weight="700" fill="white">⭐  REVIEW</text>
+          <rect x="460" y="830" width="300" height="22" fill="#FFEBEE"/>
+          <text x="472" y="845" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="498" y="845" font-size="11" fill="#222">id</text><text x="650" y="845" font-size="10" fill="#888">UUID</text>
+          <rect x="460" y="852" width="300" height="22" fill="white"/>
+          <text x="472" y="867" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="498" y="867" font-size="11" fill="#333">order_id</text><text x="650" y="867" font-size="10" fill="#888">UUID→orders</text>
+          <rect x="460" y="874" width="300" height="22" fill="#FAFAFA"/>
+          <text x="472" y="889" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="498" y="889" font-size="11" fill="#333">customer_id</text><text x="650" y="889" font-size="10" fill="#888">UUID→users</text>
+          <rect x="460" y="896" width="300" height="22" fill="white"/>
+          <text x="472" y="911" font-size="11" fill="#333">target_id</text><text x="650" y="911" font-size="10" fill="#888">UUID</text>
+          <rect x="460" y="918" width="300" height="22" fill="#FAFAFA"/>
+          <text x="472" y="933" font-size="11" fill="#333">target_type</text><text x="650" y="933" font-size="10" fill="#888">ENUM</text>
+          <rect x="460" y="940" width="300" height="22" fill="white"/>
+          <text x="472" y="955" font-size="11" fill="#333">rating</text><text x="650" y="955" font-size="10" fill="#888">INT (1–5)</text>
+          <rect x="460" y="962" width="300" height="22" fill="#FAFAFA"/>
+          <text x="472" y="977" font-size="11" fill="#333">comment</text><text x="650" y="977" font-size="10" fill="#888">TEXT</text>
+        </g>
+
+        <!-- ═══ PAYMENT (x=760, y=790, w=300, h=220) ═══ -->
+        <g filter="url(#es)">
+          <rect x="760" y="790" width="300" height="220" rx="10" fill="white" stroke="#1565C0" stroke-width="2"/>
+          <rect x="760" y="790" width="300" height="40" rx="10" fill="#1565C0"/>
+          <rect x="760" y="815" width="300" height="15" fill="#1565C0"/>
+          <text x="910" y="816" text-anchor="middle" font-size="14" font-weight="700" fill="white">💳  PAYMENT</text>
+          <rect x="760" y="830" width="300" height="22" fill="#EBF2FB"/>
+          <text x="772" y="845" font-size="11" fill="#FF5A00" font-weight="700">PK</text><text x="798" y="845" font-size="11" fill="#222">id</text><text x="950" y="845" font-size="10" fill="#888">UUID</text>
+          <rect x="760" y="852" width="300" height="22" fill="white"/>
+          <text x="772" y="867" font-size="11" fill="#1565C0" font-weight="700">FK</text><text x="798" y="867" font-size="11" fill="#333">order_id</text><text x="950" y="867" font-size="10" fill="#888">UUID UNIQUE</text>
+          <rect x="760" y="874" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="889" font-size="11" fill="#333">method</text><text x="950" y="889" font-size="10" fill="#888">ENUM</text>
+          <rect x="760" y="896" width="300" height="22" fill="white"/>
+          <text x="772" y="911" font-size="11" fill="#333">status</text><text x="950" y="911" font-size="10" fill="#888">ENUM</text>
+          <rect x="760" y="918" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="933" font-size="11" fill="#333">amount</text><text x="950" y="933" font-size="10" fill="#888">DECIMAL(10,2)</text>
+          <rect x="760" y="940" width="300" height="22" fill="white"/>
+          <text x="772" y="955" font-size="11" fill="#333">gateway_txn_id</text><text x="950" y="955" font-size="10" fill="#888">VARCHAR</text>
+          <rect x="760" y="962" width="300" height="22" fill="#FAFAFA"/>
+          <text x="772" y="977" font-size="11" fill="#333">paid_at</text><text x="950" y="977" font-size="10" fill="#888">TIMESTAMPTZ</text>
+        </g>
+
+      </svg>
+    </div>
+  </div>
+
+  <!-- Relationships summary table -->
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot"></span>Relationship Summary</h3>
+    <table class="uc-table">
+      <thead><tr><th>From</th><th>To</th><th>Cardinality</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>USER</strong></td><td><strong>ORDER</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>One user can place many orders</td></tr>
+        <tr><td><strong>USER</strong></td><td><strong>DRIVER</strong></td><td><span class="tag tag-nf">1 : 0..1</span></td><td>A user may optionally become a driver</td></tr>
+        <tr><td><strong>USER</strong></td><td><strong>RESTAURANT</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>A user (owner) can own multiple restaurants</td></tr>
+        <tr><td><strong>RESTAURANT</strong></td><td><strong>CATEGORY</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>Each restaurant has multiple menu categories</td></tr>
+        <tr><td><strong>RESTAURANT</strong></td><td><strong>MENU_ITEM</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>Each restaurant has many menu items</td></tr>
+        <tr><td><strong>CATEGORY</strong></td><td><strong>MENU_ITEM</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>Each category contains many items</td></tr>
+        <tr><td><strong>ORDER</strong></td><td><strong>ORDER_ITEM</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>An order contains one or more items</td></tr>
+        <tr><td><strong>ORDER</strong></td><td><strong>PAYMENT</strong></td><td><span class="tag tag-fr">1 : 1</span></td><td>Each order has exactly one payment record</td></tr>
+        <tr><td><strong>ORDER</strong></td><td><strong>REVIEW</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>An order can generate multiple reviews</td></tr>
+        <tr><td><strong>DRIVER</strong></td><td><strong>ORDER</strong></td><td><span class="tag tag-hi">1 : N</span></td><td>A driver can handle many orders over time</td></tr>
+        <tr><td><strong>ORDER</strong></td><td><strong>PROMO_CODE</strong></td><td><span class="tag tag-nf">N : 0..1</span></td><td>An order may optionally use a promo code</td></tr>
+        <tr><td><strong>ORDER_ITEM</strong></td><td><strong>MENU_ITEM</strong></td><td><span class="tag tag-hi">N : 1</span></td><td>Each order item references one menu item</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== 5. SEQUENCE DIAGRAMS ========== -->
+<div id="seq" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">5</div>
+    <div><h2>Sequence Diagrams</h2><p>Key flows showing system interactions over time</p></div>
+  </div>
+
+  <div class="sprint-tabs">
+    <button class="spr-btn active" onclick="showSeq('seq-order', this)">Order Placement</button>
+    <button class="spr-btn" onclick="showSeq('seq-delivery', this)">Delivery Flow</button>
+    <button class="spr-btn" onclick="showSeq('seq-payment', this)">Payment Flow</button>
+  </div>
+
+  <div id="seq-order" class="diagram-box">
+    <div class="mermaid">
+sequenceDiagram
+  actor C as Customer
+  participant App as Mobile App
+  participant AG as API Gateway
+  participant OS as Order Service
+  participant PS as Payment Service
+  participant NS as Notification Service
+  participant RS as Restaurant App
+  participant DS as Dispatch Service
+
+  C->>App: Browse menu & add to cart
+  C->>App: Confirm order + payment
+  App->>AG: POST /orders {items, address, payment}
+  AG->>PS: Authorize payment
+  PS-->>AG: Payment authorized (txn_id)
+  AG->>OS: Create order
+  OS-->>AG: Order created (order_id: ORD-9821)
+  AG-->>App: Order confirmed
+  App-->>C: Show confirmation screen
+
+  OS->>NS: Notify restaurant
+  NS->>RS: Push: New Order #ORD-9821
+  RS-->>OS: Restaurant accepts (prep: 20 min)
+  OS->>NS: Notify customer
+  NS-->>App: Push: Restaurant accepted!
+  App-->>C: Update order status
+
+  OS->>DS: Request driver assignment
+  DS->>DS: Find nearest available driver
+  DS-->>OS: Driver assigned (DRV-142)
+  OS->>NS: Notify driver
+    </div>
+  </div>
+
+  <div id="seq-delivery" class="diagram-box" style="display:none">
+    <div class="mermaid">
+sequenceDiagram
+  actor D as Driver
+  participant DA as Driver App
+  participant TS as Tracking Service
+  participant OS as Order Service
+  participant NS as Notification Service
+  actor C as Customer
+  participant CA as Customer App
+
+  D->>DA: Accept delivery assignment
+  DA->>OS: PATCH /orders/:id/status {status: "driver_assigned"}
+  D->>DA: Arrived at restaurant
+  DA->>OS: PATCH status: "picked_up"
+  OS->>NS: Notify customer
+
+  NS-->>CA: Push: Driver picked up your order!
+  CA-->>C: Show driver on map
+
+  loop Every 5 seconds
+    DA->>TS: POST /location {lat, lng}
+    TS-->>CA: WebSocket: driver location update
+    CA-->>C: Update driver pin on map
+  end
+
+  D->>DA: Mark as delivered
+  DA->>OS: PATCH status: "delivered"
+  OS->>NS: Notify all parties
+  NS-->>CA: Push: Order delivered! Rate your experience
+  CA-->>C: Show review prompt
+    </div>
+  </div>
+
+  <div id="seq-payment" class="diagram-box" style="display:none">
+    <div class="mermaid">
+sequenceDiagram
+  actor C as Customer
+  participant App as Mobile App
+  participant PS as Payment Service
+  participant PG as Payment Gateway
+  participant OS as Order Service
+  participant DB as Database
+
+  C->>App: Select payment method
+  App->>PS: POST /payments/initiate {order_id, method, amount}
+  PS->>PG: Create payment intent
+  PG-->>PS: Payment intent token
+
+  PS-->>App: Return client token
+  App->>C: Show payment form / 3D Secure
+  C->>App: Confirm payment (biometric/PIN)
+  App->>PG: Confirm with token
+  PG-->>App: Payment confirmed / failed
+
+  alt Payment Success
+    App->>PS: POST /payments/confirm {gateway_txn_id}
+    PS->>DB: Save transaction record
+    PS->>OS: Emit: payment.succeeded
+    OS-->>App: Order status → CONFIRMED
+  else Payment Failed
+    App->>PS: POST /payments/fail
+    PS->>OS: Emit: payment.failed
+    OS-->>App: Show retry / alternate method
+  end
+    </div>
+  </div>
+</div>
+
+<!-- ========== 6. AGILE SCRUM ========== -->
+<div id="scrum" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">6</div>
+    <div><h2>Agile Scrum Sprints</h2><p>6-sprint release plan · 2 weeks per sprint</p></div>
+  </div>
+
+  <div class="sprint-tabs" id="sprint-tabs">
+    <button class="spr-btn active" onclick="showSprint(1, this)">Sprint 1</button>
+    <button class="spr-btn" onclick="showSprint(2, this)">Sprint 2</button>
+    <button class="spr-btn" onclick="showSprint(3, this)">Sprint 3</button>
+    <button class="spr-btn" onclick="showSprint(4, this)">Sprint 4</button>
+    <button class="spr-btn" onclick="showSprint(5, this)">Sprint 5</button>
+    <button class="spr-btn" onclick="showSprint(6, this)">Sprint 6</button>
+  </div>
+
+  <div id="sprint-content"></div>
+
+  <div class="card" style="margin-top:20px">
+    <h3><span class="dot"></span>Sprint Velocity Overview</h3>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px">Story points completed per sprint across the 12-week release plan</p>
+    <div style="display:flex; align-items:flex-end; gap:12px; height:120px; padding:0 8px">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px">
+        <span style="font-size:0.75rem; font-weight:700; color:var(--orange)">42</span>
+        <div style="width:100%; background:var(--orange); border-radius:6px 6px 0 0; height:84px; opacity:0.9"></div>
+        <span style="font-size:0.7rem; color:var(--muted)">S1</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px">
+        <span style="font-size:0.75rem; font-weight:700; color:var(--orange)">46</span>
+        <div style="width:100%; background:var(--orange); border-radius:6px 6px 0 0; height:92px"></div>
+        <span style="font-size:0.7rem; color:var(--muted)">S2</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px">
+        <span style="font-size:0.75rem; font-weight:700; color:var(--orange)">52</span>
+        <div style="width:100%; background:var(--orange); border-radius:6px 6px 0 0; height:104px"></div>
+        <span style="font-size:0.7rem; color:var(--muted)">S3</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px">
+        <span style="font-size:0.75rem; font-weight:700; color:var(--orange)">48</span>
+        <div style="width:100%; background:var(--orange); border-radius:6px 6px 0 0; height:96px"></div>
+        <span style="font-size:0.7rem; color:var(--muted)">S4</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px">
+        <span style="font-size:0.75rem; font-weight:700; color:var(--orange)">44</span>
+        <div style="width:100%; background:var(--orange); border-radius:6px 6px 0 0; height:88px; opacity:0.7"></div>
+        <span style="font-size:0.7rem; color:var(--muted)">S5</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px">
+        <span style="font-size:0.75rem; font-weight:700; color:var(--muted)">38</span>
+        <div style="width:100%; background:var(--muted); border-radius:6px 6px 0 0; height:76px; opacity:0.5"></div>
+        <span style="font-size:0.7rem; color:var(--muted)">S6</span>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border); margin-top:12px; padding-top:10px; display:flex; gap:24px; flex-wrap:wrap">
+      <span style="font-size:0.78rem; color:var(--muted)">Total: <strong style="color:var(--text)">270 story points</strong></span>
+      <span style="font-size:0.78rem; color:var(--muted)">Avg velocity: <strong style="color:var(--text)">45 pts/sprint</strong></span>
+      <span style="font-size:0.78rem; color:var(--muted)">Team size: <strong style="color:var(--text)">6 developers</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 7. DATABASE DESIGN ========== -->
+<div id="db" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">7</div>
+    <div><h2>Database Design</h2><p>Table schemas, indexes, and design decisions</p></div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card">
+      <h3><span class="dot"></span>users</h3>
+      <table class="db-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pk">PK</span> id</td><td><span class="type-pill">UUID</span></td><td>DEFAULT gen_random_uuid()</td></tr>
+          <tr><td>name</td><td><span class="type-pill">VARCHAR(100)</span></td><td>NOT NULL</td></tr>
+          <tr><td>email</td><td><span class="type-pill">VARCHAR(255)</span></td><td>UNIQUE, NOT NULL</td></tr>
+          <tr><td>phone</td><td><span class="type-pill">VARCHAR(20)</span></td><td>UNIQUE</td></tr>
+          <tr><td>password_hash</td><td><span class="type-pill">TEXT</span></td><td>NOT NULL</td></tr>
+          <tr><td>role</td><td><span class="type-pill">ENUM</span></td><td>customer|restaurant|driver|admin</td></tr>
+          <tr><td>is_verified</td><td><span class="type-pill">BOOLEAN</span></td><td>DEFAULT false</td></tr>
+          <tr><td>created_at</td><td><span class="type-pill">TIMESTAMPTZ</span></td><td>DEFAULT NOW()</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:8px">Index: email, phone</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span>orders</h3>
+      <table class="db-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pk">PK</span> id</td><td><span class="type-pill">UUID</span></td><td>DEFAULT gen_random_uuid()</td></tr>
+          <tr><td><span class="fk">FK</span> customer_id</td><td><span class="type-pill">UUID</span></td><td>REF users(id)</td></tr>
+          <tr><td><span class="fk">FK</span> restaurant_id</td><td><span class="type-pill">UUID</span></td><td>REF restaurants(id)</td></tr>
+          <tr><td><span class="fk">FK</span> driver_id</td><td><span class="type-pill">UUID</span></td><td>REF drivers(id), NULLABLE</td></tr>
+          <tr><td>status</td><td><span class="type-pill">ENUM</span></td><td>pending|accepted|preparing|ready|picked_up|delivered|cancelled</td></tr>
+          <tr><td>total_amount</td><td><span class="type-pill">DECIMAL(10,2)</span></td><td>NOT NULL</td></tr>
+          <tr><td>delivery_address</td><td><span class="type-pill">JSONB</span></td><td>NOT NULL</td></tr>
+          <tr><td>placed_at</td><td><span class="type-pill">TIMESTAMPTZ</span></td><td>DEFAULT NOW()</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:8px">Index: customer_id, restaurant_id, status, placed_at</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span>restaurants</h3>
+      <table class="db-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pk">PK</span> id</td><td><span class="type-pill">UUID</span></td><td></td></tr>
+          <tr><td><span class="fk">FK</span> owner_id</td><td><span class="type-pill">UUID</span></td><td>REF users(id)</td></tr>
+          <tr><td>name</td><td><span class="type-pill">VARCHAR(200)</span></td><td>NOT NULL</td></tr>
+          <tr><td>cuisine_types</td><td><span class="type-pill">TEXT[]</span></td><td></td></tr>
+          <tr><td>location</td><td><span class="type-pill">GEOGRAPHY(POINT)</span></td><td>PostGIS</td></tr>
+          <tr><td>rating</td><td><span class="type-pill">DECIMAL(3,2)</span></td><td>DEFAULT 0</td></tr>
+          <tr><td>delivery_fee</td><td><span class="type-pill">DECIMAL(6,2)</span></td><td>DEFAULT 0</td></tr>
+          <tr><td>is_open</td><td><span class="type-pill">BOOLEAN</span></td><td>DEFAULT false</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:8px">Index: location (GIST), is_open, rating</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span>payments</h3>
+      <table class="db-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pk">PK</span> id</td><td><span class="type-pill">UUID</span></td><td></td></tr>
+          <tr><td><span class="fk">FK</span> order_id</td><td><span class="type-pill">UUID</span></td><td>REF orders(id), UNIQUE</td></tr>
+          <tr><td>method</td><td><span class="type-pill">ENUM</span></td><td>card|cash|wallet|apple_pay|google_pay</td></tr>
+          <tr><td>status</td><td><span class="type-pill">ENUM</span></td><td>pending|authorized|captured|failed|refunded</td></tr>
+          <tr><td>amount</td><td><span class="type-pill">DECIMAL(10,2)</span></td><td>NOT NULL</td></tr>
+          <tr><td>currency</td><td><span class="type-pill">CHAR(3)</span></td><td>DEFAULT 'AED'</td></tr>
+          <tr><td>gateway_txn_id</td><td><span class="type-pill">VARCHAR(100)</span></td><td>UNIQUE</td></tr>
+          <tr><td>paid_at</td><td><span class="type-pill">TIMESTAMPTZ</span></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot"></span>Architecture &amp; Design Decisions</h3>
+    <div class="grid-3">
+      <div>
+        <p style="font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--orange)">🗄️ Primary Database</p>
+        <ul class="req-list">
+          <li>PostgreSQL 15 with PostGIS extension for geo queries</li>
+          <li>Row-level security for multi-tenant isolation</li>
+          <li>Partitioning on orders table by month</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--orange)">⚡ Cache Layer</p>
+        <ul class="req-list">
+          <li>Redis 7 for sessions, rate limiting, cart data</li>
+          <li>Menu and restaurant data cached 5 min TTL</li>
+          <li>Driver locations stored as Redis GEO hashes</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--orange)">📊 Analytics DB</p>
+        <ul class="req-list">
+          <li>ClickHouse for real-time analytics queries</li>
+          <li>Events streamed via Kafka topics</li>
+          <li>Separate read replicas for reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 8. UI DESIGN ========== -->
+<div id="ui" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">8</div>
+    <div><h2>UI Design &amp; Implementation</h2><p>Mobile-first screens for the customer app</p></div>
+  </div>
+
+  <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+    <button class="spr-btn active" onclick="showUI('home', this)">Home</button>
+    <button class="spr-btn" onclick="showUI('restaurant', this)">Restaurant</button>
+    <button class="spr-btn" onclick="showUI('cart', this)">Cart</button>
+    <button class="spr-btn" onclick="showUI('tracking', this)">Order Tracking</button>
+  </div>
+
+  <div class="grid-2" style="align-items:start">
+
+    <div id="ui-home">
+      <div style="display:flex; justify-content:center">
+        <div class="mockup-frame">
+          <div class="mockup-screen">
+            <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+            <div class="app-header">
+              <p style="font-size:10px; opacity:0.8">Deliver to</p>
+              <h4>Downtown Dubai ▾</h4>
+              <p>Good evening, Ahmed 👋</p>
+            </div>
+            <div class="search-bar">🔍 Search restaurants or dishes...</div>
+            <p style="padding:0 16px 8px; font-size:11px; font-weight:700; color:var(--muted)">CATEGORIES</p>
+            <div class="category-row">
+              <div class="cat-item"><div class="cat-icon" style="background:#FFF3E0">🍕</div><span class="cat-label">Pizza</span></div>
+              <div class="cat-item"><div class="cat-icon" style="background:#E8F5E9">🥗</div><span class="cat-label">Salads</span></div>
+              <div class="cat-item"><div class="cat-icon" style="background:#E3F2FD">🍣</div><span class="cat-label">Sushi</span></div>
+              <div class="cat-item"><div class="cat-icon" style="background:#FCE4EC">🍔</div><span class="cat-label">Burgers</span></div>
+              <div class="cat-item"><div class="cat-icon" style="background:#F3E5F5">🍜</div><span class="cat-label">Asian</span></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 16px 8px">
+              <p style="font-size:12px; font-weight:700">Top Picks 🔥</p>
+              <p style="font-size:10px; color:var(--orange)">See all</p>
+            </div>
+            <div class="rest-card-mini">
+              <div class="rest-img">🍕</div>
+              <div class="rest-info">
+                <strong>Pizza Margherita Co.</strong>
+                <div class="rest-meta">⭐ 4.8 · 25-35 min · <span class="rest-badge">Free delivery</span></div>
+              </div>
+            </div>
+            <div class="rest-card-mini">
+              <div class="rest-img" style="background: linear-gradient(135deg, #B3E5FC, #81D4FA)">🍣</div>
+              <div class="rest-info">
+                <strong>Tokyo Garden Sushi</strong>
+                <div class="rest-meta">⭐ 4.6 · 40-50 min · AED 5 delivery</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ui-restaurant" style="display:none">
+      <div style="display:flex; justify-content:center">
+        <div class="mockup-frame">
+          <div class="mockup-screen">
+            <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+            <div style="height:100px; background:linear-gradient(135deg,#FF8A65,#FF5A00); display:flex; align-items:center; justify-content:center; font-size:40px">🍕</div>
+            <div style="padding:12px 16px 8px">
+              <h4 style="font-size:15px; font-weight:700">Pizza Margherita Co.</h4>
+              <p style="font-size:11px; color:var(--muted)">Italian · Pizza · Pasta</p>
+              <div style="display:flex; gap:12px; margin-top:6px">
+                <span style="font-size:11px">⭐ 4.8 (2.1k)</span>
+                <span style="font-size:11px">🕐 25-35 min</span>
+                <span style="font-size:11px; color:var(--orange); font-weight:600">Free delivery</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:0; padding:0 16px; border-bottom:2px solid var(--border)">
+              <span style="font-size:11px; font-weight:700; padding:6px 12px; border-bottom:2px solid var(--orange); color:var(--orange)">Popular</span>
+              <span style="font-size:11px; color:var(--muted); padding:6px 12px">Pizza</span>
+              <span style="font-size:11px; color:var(--muted); padding:6px 12px">Pasta</span>
+            </div>
+            <div style="padding:12px 16px">
+              <p style="font-size:11px; font-weight:700; margin-bottom:8px">🔥 Most Ordered</p>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border)">
+                <div><strong style="font-size:12px">Margherita Classic</strong><p style="font-size:10px; color:var(--muted)">Tomato, mozzarella, basil</p><p style="font-size:12px; font-weight:700; color:var(--orange); margin-top:4px">AED 42</p></div>
+                <div style="position:relative"><div style="width:56px; height:56px; background:#FFE0CC; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:24px">🍕</div><div style="position:absolute; bottom:-6px; right:-6px; background:var(--orange); color:#fff; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700">+</div></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center">
+                <div><strong style="font-size:12px">Pepperoni BBQ</strong><p style="font-size:10px; color:var(--muted)">BBQ sauce, pepperoni, onion</p><p style="font-size:12px; font-weight:700; color:var(--orange); margin-top:4px">AED 55</p></div>
+                <div style="position:relative"><div style="width:56px; height:56px; background:#FFE0CC; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:24px">🍕</div><div style="position:absolute; bottom:-6px; right:-6px; background:var(--orange); color:#fff; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700">+</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ui-cart" style="display:none">
+      <div style="display:flex; justify-content:center">
+        <div class="mockup-frame">
+          <div class="mockup-screen">
+            <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+            <div style="padding:14px 16px; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border)">
+              <span style="font-size:18px">←</span>
+              <strong style="font-size:14px">Your Cart</strong>
+              <span style="font-size:11px; color:var(--muted); margin-left:auto">Pizza Margherita Co.</span>
+            </div>
+            <div style="padding:12px 16px">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border)">
+                <div><p style="font-size:12px; font-weight:600">Margherita Classic</p><p style="font-size:10px; color:var(--muted)">Extra cheese</p></div>
+                <div style="display:flex; align-items:center; gap:8px">
+                  <div style="display:flex; align-items:center; gap:6px; background:#f4f4f2; border-radius:6px; padding:3px 8px"><span style="font-size:14px; cursor:pointer">−</span><span style="font-size:12px; font-weight:700">1</span><span style="font-size:14px; color:var(--orange); cursor:pointer">+</span></div>
+                  <span style="font-size:12px; font-weight:700">AED 42</span>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border)">
+                <div><p style="font-size:12px; font-weight:600">Pepperoni BBQ</p><p style="font-size:10px; color:var(--muted)">No onions</p></div>
+                <div style="display:flex; align-items:center; gap:8px">
+                  <div style="display:flex; align-items:center; gap:6px; background:#f4f4f2; border-radius:6px; padding:3px 8px"><span style="font-size:14px; cursor:pointer">−</span><span style="font-size:12px; font-weight:700">2</span><span style="font-size:14px; color:var(--orange); cursor:pointer">+</span></div>
+                  <span style="font-size:12px; font-weight:700">AED 110</span>
+                </div>
+              </div>
+              <div style="padding:10px 0">
+                <div style="background:#FFF0E8; border-radius:8px; padding:8px 10px; display:flex; align-items:center; gap:6px">
+                  <span style="font-size:14px">🏷️</span>
+                  <input style="background:none; border:none; font-size:11px; width:100%; outline:none" placeholder="Add promo code..." />
+                  <button style="font-size:10px; background:var(--orange); color:#fff; border:none; border-radius:4px; padding:3px 8px; cursor:pointer">Apply</button>
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:4px">
+                <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:4px"><span style="color:var(--muted)">Subtotal</span><span>AED 152</span></div>
+                <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:4px"><span style="color:var(--muted)">Delivery</span><span style="color:#2E7D32; font-weight:600">Free</span></div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-top:6px"><span>Total</span><span style="color:var(--orange)">AED 152</span></div>
+              </div>
+            </div>
+            <div style="position:sticky; bottom:0; padding:12px 16px; background:#fff; border-top:1px solid var(--border)">
+              <button style="width:100%; background:var(--orange); color:#fff; border:none; border-radius:10px; padding:13px; font-size:13px; font-weight:700; cursor:pointer">Place Order · AED 152</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ui-tracking" style="display:none">
+      <div style="display:flex; justify-content:center">
+        <div class="mockup-frame">
+          <div class="mockup-screen">
+            <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+            <div style="height:130px; background:linear-gradient(180deg, #E8F5E9 0%, #C8E6C9 100%); display:flex; align-items:center; justify-content:center; font-size:11px; color:#444; position:relative">
+              <div style="text-align:center">
+                <div style="font-size:28px; margin-bottom:4px">🗺️</div>
+                <p style="font-size:10px; color:var(--muted)">Live map — driver 1.2km away</p>
+              </div>
+              <div style="position:absolute; bottom:10px; right:10px; background:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 1px 4px rgba(0,0,0,.15)">🚗</div>
+            </div>
+            <div style="padding:14px 16px">
+              <div style="display:flex; justify-content:space-between; margin-bottom:14px">
+                <div><p style="font-size:11px; color:var(--muted)">Estimated arrival</p><p style="font-size:18px; font-weight:800; color:var(--orange)">12 min</p></div>
+                <div style="text-align:right"><p style="font-size:11px; color:var(--muted)">Order #ORD-9821</p><span style="background:#FFF0E8; color:var(--orange); font-size:10px; font-weight:700; border-radius:4px; padding:2px 8px">ON THE WAY</span></div>
+              </div>
+              <div style="display:flex; gap:0; position:relative; margin-bottom:14px">
+                <div style="position:absolute; top:10px; left:10px; width:2px; height:calc(100% - 20px); background:var(--border); z-index:0"></div>
+                <div style="display:flex; flex-direction:column; gap:16px; position:relative; z-index:1">
+                  <div style="display:flex; align-items:center; gap:12px"><div style="width:20px; height:20px; border-radius:50%; background:#2E7D32; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:10px">✓</div><p style="font-size:11px">Order confirmed</p></div>
+                  <div style="display:flex; align-items:center; gap:12px"><div style="width:20px; height:20px; border-radius:50%; background:#2E7D32; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:10px">✓</div><p style="font-size:11px">Restaurant preparing</p></div>
+                  <div style="display:flex; align-items:center; gap:12px"><div style="width:20px; height:20px; border-radius:50%; background:var(--orange); border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:10px; animation:pulse 1s infinite">🚗</div><p style="font-size:11px; font-weight:700; color:var(--orange)">Driver on the way</p></div>
+                  <div style="display:flex; align-items:center; gap:12px"><div style="width:20px; height:20px; border-radius:50%; background:#e0e0e0; border:2px solid #fff"></div><p style="font-size:11px; color:#999">Delivered</p></div>
+                </div>
+              </div>
+              <div style="background:#f4f4f2; border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:10px">
+                <div style="width:32px; height:32px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center; font-size:16px">👨</div>
+                <div><p style="font-size:12px; font-weight:700">Mohammed K.</p><p style="font-size:10px; color:var(--muted)">⭐ 4.9 · Toyota Corolla · AB-1234</p></div>
+                <div style="margin-left:auto; display:flex; gap:8px">
+                  <div style="width:28px; height:28px; border-radius:50%; background:#E8F5E9; display:flex; align-items:center; justify-content:center; font-size:14px">📞</div>
+                  <div style="width:28px; height:28px; border-radius:50%; background:#E3F2FD; display:flex; align-items:center; justify-content:center; font-size:14px">💬</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot"></span>Design System</h3>
+      <div style="margin-bottom:16px">
+        <p style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-bottom:8px">COLOR PALETTE</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <div style="text-align:center"><div style="width:44px; height:44px; border-radius:8px; background:#FF5A00"></div><p style="font-size:10px; margin-top:4px">Primary</p></div>
+          <div style="text-align:center"><div style="width:44px; height:44px; border-radius:8px; background:#FFF0E8; border:1px solid #eee"></div><p style="font-size:10px; margin-top:4px">Light</p></div>
+          <div style="text-align:center"><div style="width:44px; height:44px; border-radius:8px; background:#1A1A18"></div><p style="font-size:10px; margin-top:4px">Dark</p></div>
+          <div style="text-align:center"><div style="width:44px; height:44px; border-radius:8px; background:#2E7D32"></div><p style="font-size:10px; margin-top:4px">Success</p></div>
+          <div style="text-align:center"><div style="width:44px; height:44px; border-radius:8px; background:#C62828"></div><p style="font-size:10px; margin-top:4px">Error</p></div>
+        </div>
+      </div>
+      <div style="margin-bottom:16px">
+        <p style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-bottom:8px">TYPOGRAPHY</p>
+        <p style="font-size:20px; font-weight:700; line-height:1.2">Aa — Heading Bold 700</p>
+        <p style="font-size:14px; font-weight:400; color:var(--muted); margin-top:4px">Body Regular 400 — restaurant name, descriptions</p>
+        <p style="font-size:12px; font-weight:600; color:var(--orange); margin-top:4px">Label Semibold 600 — price, status, CTA</p>
+      </div>
+      <div>
+        <p style="font-size:0.78rem; color:var(--muted); font-weight:600; margin-bottom:8px">COMPONENTS</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+          <button style="background:var(--orange); color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:13px; font-weight:700; cursor:pointer">Primary CTA</button>
+          <button style="background:#fff; color:var(--orange); border:2px solid var(--orange); border-radius:10px; padding:8px 16px; font-size:13px; font-weight:700; cursor:pointer">Secondary</button>
+          <span style="background:#FFF0E8; color:var(--orange); border-radius:6px; padding:3px 10px; font-size:12px; font-weight:600">Badge</span>
+          <span style="background:#E8F5E9; color:#2E7D32; border-radius:6px; padding:3px 10px; font-size:12px; font-weight:600">Delivered</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== 9. ARCHITECTURE ========== -->
+<div id="arch" class="section">
+  <div class="sec-hd">
+    <div class="sec-num">9</div>
+    <div><h2>System Architecture</h2><p>Microservices, infrastructure layers, and technology stack</p></div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:20px">
+    <div class="metric-card"><div class="val">8</div><div class="lbl">Microservices</div></div>
+    <div class="metric-card"><div class="val">3</div><div class="lbl">DB Layers</div></div>
+    <div class="metric-card"><div class="val">Multi</div><div class="lbl">Region Deploy</div></div>
+  </div>
+
+  <div class="diagram-box" style="margin-bottom:20px">
+    <div class="mermaid">
+graph TB
+  subgraph Clients["📱 Client Layer"]
+    CA["Customer App\n(React Native)"]
+    RA["Restaurant App\n(React Native)"]
+    DA["Driver App\n(React Native)"]
+    WA["Admin Dashboard\n(React Web)"]
+  end
+
+  subgraph Gateway["🔀 API Gateway (Kong)"]
+    AG["Rate Limiting · Auth · Routing · SSL"]
+  end
+
+  subgraph Services["⚙️ Microservices"]
+    US["👤 User Service"]
+    OS["📦 Order Service"]
+    PS["💳 Payment Service"]
+    NS["🔔 Notification Service"]
+    TS["📍 Tracking Service"]
+    DS["🚗 Dispatch Service"]
+    RS["🍽️ Restaurant Service"]
+    AnS["📊 Analytics Service"]
+  end
+
+  subgraph Messaging["📨 Event Bus (Kafka)"]
+    K["order.created · payment.done\ndriver.assigned · status.changed"]
+  end
+
+  subgraph Data["🗄️ Data Layer"]
+    PG["PostgreSQL + PostGIS\n(Primary DB)"]
+    RD["Redis 7\n(Cache + Sessions)"]
+    CH["ClickHouse\n(Analytics)"]
+    S3["S3 / CDN\n(Images + Assets)"]
+  end
+
+  CA & RA & DA & WA --> AG
+  AG --> US & OS & PS & NS & TS & DS & RS & AnS
+  OS & PS & DS --> K
+  K --> NS & AnS & TS
+  US & OS & RS --> PG
+  US & OS --> RD
+  K --> CH
+  RS --> S3
+
+  style Clients fill:#FFF0E8,stroke:#FF5A00
+  style Gateway fill:#E3F2FD,stroke:#1565C0
+  style Services fill:#F3E5F5,stroke:#6A1B9A
+  style Messaging fill:#FFF9C4,stroke:#F9A825
+  style Data fill:#E8F5E9,stroke:#2E7D32
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="dot"></span>Technology Stack</h3>
+      <table class="db-table">
+        <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Mobile Apps</td><td><span class="type-pill">React Native</span></td><td>iOS & Android — Customer, Driver, Restaurant</td></tr>
+          <tr><td>Admin Web</td><td><span class="type-pill">Next.js</span></td><td>Admin dashboard (React, SSR)</td></tr>
+          <tr><td>API Gateway</td><td><span class="type-pill">Kong</span></td><td>Rate limiting, auth, routing, SSL termination</td></tr>
+          <tr><td>Backend</td><td><span class="type-pill">Node.js + TypeScript</span></td><td>Microservices (REST + WebSocket)</td></tr>
+          <tr><td>Primary DB</td><td><span class="type-pill">PostgreSQL 15</span></td><td>Transactional data + PostGIS for geo queries</td></tr>
+          <tr><td>Cache</td><td><span class="type-pill">Redis 7</span></td><td>Sessions, cart, driver locations (GEO hashes)</td></tr>
+          <tr><td>Message Bus</td><td><span class="type-pill">Apache Kafka</span></td><td>Async event streaming between services</td></tr>
+          <tr><td>Analytics</td><td><span class="type-pill">ClickHouse</span></td><td>Real-time analytics, dashboards, reporting</td></tr>
+          <tr><td>Real-time</td><td><span class="type-pill">WebSocket (Socket.io)</span></td><td>Live driver tracking, order status updates</td></tr>
+          <tr><td>Storage</td><td><span class="type-pill">AWS S3 + CloudFront</span></td><td>Menu images, driver docs, static assets CDN</td></tr>
+          <tr><td>Notifications</td><td><span class="type-pill">FCM / APNs</span></td><td>Push notifications for iOS & Android</td></tr>
+          <tr><td>Payments</td><td><span class="type-pill">Stripe / Checkout.com</span></td><td>PCI-DSS compliant payment processing</td></tr>
+          <tr><td>Maps</td><td><span class="type-pill">Google Maps API</span></td><td>Geocoding, routing, ETA calculation</td></tr>
+          <tr><td>Monitoring</td><td><span class="type-pill">Datadog + Sentry</span></td><td>APM, logs, error tracking, alerting</td></tr>
+          <tr><td>Infra</td><td><span class="type-pill">AWS EKS (Kubernetes)</span></td><td>Container orchestration, auto-scaling</td></tr>
+          <tr><td>CI/CD</td><td><span class="type-pill">GitHub Actions</span></td><td>Build, test, deploy pipeline</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3><span class="dot"></span>Deployment Architecture</h3>
+        <ul class="req-list">
+          <li><strong>Multi-region active-active</strong> on AWS (UAE primary, KSA secondary) for low latency across GCC</li>
+          <li><strong>Kubernetes (EKS)</strong> orchestrates all microservices with horizontal pod auto-scaling</li>
+          <li><strong>Blue-green deployments</strong> via GitHub Actions — zero downtime releases</li>
+          <li><strong>PostgreSQL</strong> with read replicas in each region; writes to primary only</li>
+          <li><strong>Redis Cluster</strong> for high-availability caching across availability zones</li>
+          <li><strong>Kafka</strong> in multi-broker cluster with replication factor 3 for durability</li>
+          <li><strong>CloudFront CDN</strong> caches static assets and menu images at edge locations</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="dot"></span>Key Design Patterns</h3>
+        <ul class="req-list">
+          <li><strong>Event-Driven Architecture</strong> — order lifecycle events published to Kafka, consumed by notification, analytics, and dispatch services asynchronously</li>
+          <li><strong>CQRS</strong> — separate read (ClickHouse) and write (PostgreSQL) models for analytics vs. transactional operations</li>
+          <li><strong>Circuit Breaker</strong> — Resilience4j prevents cascade failures between microservices</li>
+          <li><strong>Saga Pattern</strong> — distributed transactions across Order, Payment, and Dispatch services with compensating actions on failure</li>
+          <li><strong>API Gateway Pattern</strong> — single entry point for all clients; handles auth, routing, and rate limiting centrally</li>
+          <li><strong>Repository Pattern</strong> — data access abstraction in each service to decouple business logic from persistence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<div class="footer">
+  <div style="margin-bottom:8px">🍔 <strong>Talabat Food Delivery System</strong> — Complete Software Engineering Documentation</div>
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:12px">
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">Functional Req.</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">Non-Functional Req.</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">Use Cases</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">ERD</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">Sequence Diagrams</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">Agile Scrum</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">Database Design</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">UI Design</span>
+    <span style="background:var(--orange-light); color:var(--orange); border-radius:4px; padding:2px 8px; font-size:0.75rem; font-weight:600">Architecture</span>
+  </div>
+  <div style="color:var(--muted); font-size:0.75rem">9 sections · 6 sprints · 270 story points · 12-week delivery plan</div>
+</div>
+
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose',
+  themeVariables: { fontSize: '13px', fontFamily: 'Segoe UI, system-ui, sans-serif',
+    primaryColor: '#FFF0E8', primaryBorderColor: '#FF5A00', primaryTextColor: '#1A1A18',
+    lineColor: '#888', noteBkgColor: '#FFF3E0', noteTextColor: '#1A1A18' }
+});
+
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showSeq(id, btn) {
+  ['seq-order','seq-delivery','seq-payment'].forEach(s => { const el = document.getElementById(s); if(el) el.style.display='none'; });
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('#seq .spr-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showUI(id, btn) {
+  ['home','restaurant','cart','tracking'].forEach(s => { const el = document.getElementById('ui-'+s); if(el) el.style.display='none'; });
+  document.getElementById('ui-'+id).style.display = 'block';
+  document.querySelectorAll('#ui .spr-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+const sprints = {
+  1: {
+    title: "Sprint 1 — Foundation & Auth",
+    dates: "Week 1–2",
+    goal: "Set up infrastructure, authentication, and basic user management",
+    velocity: 42,
+    stories: [
+      { title: "Project setup & CI/CD pipeline", desc: "Docker, GitHub Actions, environment configs", pts: 8, col: "done" },
+      { title: "User registration (email/phone)", desc: "Sign up with validation, email confirmation", pts: 5, col: "done" },
+      { title: "User login & JWT auth", desc: "Login, refresh tokens, logout", pts: 5, col: "done" },
+      { title: "Social login (Google/Apple)", desc: "OAuth2 integration", pts: 8, col: "done" },
+      { title: "User profile management", desc: "View/edit name, phone, photo", pts: 3, col: "done" },
+      { title: "Address management", desc: "Add, edit, delete, map picker", pts: 5, col: "done" },
+      { title: "Push notification setup", desc: "FCM/APNs token registration", pts: 5, col: "review" },
+      { title: "Admin dashboard scaffold", desc: "Basic layout and navigation", pts: 3, col: "todo" },
+    ]
+  },
+  2: {
+    title: "Sprint 2 — Restaurant Discovery",
+    dates: "Week 3–4",
+    goal: "Customers can browse, search, and view restaurant menus",
+    velocity: 46,
+    stories: [
+      { title: "Restaurant listing by location", desc: "Geo-query, sort by distance/rating", pts: 8, col: "done" },
+      { title: "Restaurant search", desc: "Full-text search with filters", pts: 5, col: "done" },
+      { title: "Menu item display", desc: "Categories, items, photos, prices", pts: 8, col: "done" },
+      { title: "Restaurant detail page", desc: "Info, hours, reviews summary", pts: 5, col: "done" },
+      { title: "Cuisine & dietary filters", desc: "Vegan, halal, gluten-free, etc.", pts: 3, col: "done" },
+      { title: "Restaurant partner registration", desc: "Form, document upload, review queue", pts: 8, col: "done" },
+      { title: "Menu management (partner)", desc: "Add/edit/delete items, categories", pts: 8, col: "review" },
+      { title: "Operating hours management", desc: "Weekly schedule, special closures", pts: 3, col: "inprogress" },
+    ]
+  },
+  3: {
+    title: "Sprint 3 — Order Flow",
+    dates: "Week 5–6",
+    goal: "End-to-end order placement from cart to restaurant acceptance",
+    velocity: 52,
+    stories: [
+      { title: "Shopping cart", desc: "Add/remove items, customizations, qty", pts: 8, col: "done" },
+      { title: "Checkout flow", desc: "Review cart, select address, promo code", pts: 8, col: "done" },
+      { title: "Order creation API", desc: "Create order, validate inventory", pts: 8, col: "done" },
+      { title: "Payment integration", desc: "Stripe/Checkout.com, card/cash/wallet", pts: 13, col: "done" },
+      { title: "Restaurant order dashboard", desc: "Receive, accept/reject, timer alerts", pts: 8, col: "done" },
+      { title: "Order status notifications", desc: "Push + SMS for key status changes", pts: 5, col: "inprogress" },
+      { title: "Order history page", desc: "Past orders, reorder, invoice", pts: 3, col: "todo" },
+    ]
+  },
+  4: {
+    title: "Sprint 4 — Delivery & Tracking",
+    dates: "Week 7–8",
+    goal: "Driver app, assignment engine, and real-time order tracking",
+    velocity: 48,
+    stories: [
+      { title: "Driver registration & onboarding", desc: "Docs upload, vehicle info, approval flow", pts: 8, col: "done" },
+      { title: "Driver availability toggle", desc: "Online/offline, availability zones", pts: 3, col: "done" },
+      { title: "Dispatch algorithm", desc: "Nearest-driver assignment with fallback", pts: 13, col: "done" },
+      { title: "Driver navigation screen", desc: "Map, turn-by-turn, restaurant pin", pts: 8, col: "done" },
+      { title: "Real-time GPS tracking", desc: "WebSocket location broadcast", pts: 8, col: "inprogress" },
+      { title: "Order tracking screen (customer)", desc: "Live driver pin, status timeline, ETA", pts: 8, col: "inprogress" },
+      { title: "Driver earnings dashboard", desc: "Daily summary, trip list, payout request", pts: 5, col: "todo" },
+    ]
+  },
+  5: {
+    title: "Sprint 5 — Reviews, Promos & Analytics",
+    dates: "Week 9–10",
+    goal: "Reviews system, promotional campaigns, and partner analytics",
+    velocity: 44,
+    stories: [
+      { title: "Post-delivery review flow", desc: "Rate restaurant + driver, text review", pts: 5, col: "done" },
+      { title: "Review moderation (admin)", desc: "Flag, approve, delete reviews", pts: 3, col: "done" },
+      { title: "Promo code engine", desc: "Create, validate, track usage, expiry", pts: 8, col: "done" },
+      { title: "Loyalty points system", desc: "Earn on orders, redeem at checkout", pts: 8, col: "inprogress" },
+      { title: "Restaurant analytics dashboard", desc: "Revenue, orders, items ranking, trends", pts: 8, col: "inprogress" },
+      { title: "Admin KPI dashboard", desc: "GMV, active users, churn, map view", pts: 8, col: "todo" },
+      { title: "Banner/featured ads (admin)", desc: "Create, schedule, target campaigns", pts: 5, col: "todo" },
+    ]
+  },
+  6: {
+    title: "Sprint 6 — Polish, QA & Launch",
+    dates: "Week 11–12",
+    goal: "Performance, security audit, accessibility, bug fixes, app store release",
+    velocity: 38,
+    stories: [
+      { title: "Arabic RTL language support", desc: "i18n, RTL layout, Arabic strings", pts: 8, col: "done" },
+      { title: "Performance optimization", desc: "API caching, image CDN, DB indexes", pts: 8, col: "inprogress" },
+      { title: "Security audit fixes", desc: "OWASP checklist, pen test remediations", pts: 8, col: "inprogress" },
+      { title: "E2E test suite", desc: "Playwright for critical user journeys", pts: 5, col: "inprogress" },
+      { title: "Accessibility audit (WCAG 2.1)", desc: "Screen reader, contrast, tap targets", pts: 5, col: "todo" },
+      { title: "App store submission", desc: "Screenshots, metadata, compliance", pts: 3, col: "todo" },
+      { title: "Production deployment", desc: "Multi-region, monitoring, alerting setup", pts: 5, col: "todo" },
+    ]
+  }
+};
+
+const colLabels = { todo: 'To Do', inprogress: 'In Progress', review: 'In Review', done: 'Done' };
+const colColors = { todo: '#888', inprogress: '#FF5A00', review: '#1565C0', done: '#2E7D32' };
+
+function showSprint(n, btn) {
+  document.querySelectorAll('#sprint-tabs .spr-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const s = sprints[n];
+  const cols = { todo: [], inprogress: [], review: [], done: [] };
+  s.stories.forEach(st => cols[st.col].push(st));
+  const totalPts = s.stories.reduce((a,b) => a+b.pts, 0);
+
+  document.getElementById('sprint-content').innerHTML = `
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px">
+        <div>
+          <h3 style="margin-bottom:4px"><span class="dot"></span>${s.title}</h3>
+          <p style="font-size:0.82rem; color:var(--muted)">${s.dates} &nbsp;·&nbsp; Goal: ${s.goal}</p>
+        </div>
+        <div style="display:flex; gap:12px">
+          <div class="metric-card" style="min-width:80px; padding:12px 16px"><div class="val" style="font-size:1.2rem">${totalPts}</div><div class="lbl">Story Points</div></div>
+          <div class="metric-card" style="min-width:80px; padding:12px 16px"><div class="val" style="font-size:1.2rem">${s.stories.length}</div><div class="lbl">Stories</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sprint-board">
+      ${Object.entries(cols).map(([col, stories]) => `
+        <div class="sprint-col">
+          <h4 style="color:${colColors[col]}">${colLabels[col]} <span style="background:${colColors[col]}22; color:${colColors[col]}; border-radius:10px; padding:1px 7px; font-size:10px">${stories.length}</span></h4>
+          ${stories.map(st => `
+            <div class="story-card">
+              <span class="pts">${st.pts}pt</span>
+              <strong>${st.title}</strong>
+              <span>${st.desc}</span>
+            </div>
+          `).join('')}
+          ${stories.length === 0 ? '<p style="font-size:0.75rem; color:#ccc; text-align:center; margin-top:8px">Empty</p>' : ''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+showSprint(1, document.querySelector('#sprint-tabs .spr-btn'));
+</script>
+
+</body>
+</html>
